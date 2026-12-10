@@ -948,6 +948,77 @@ for (let i = WORD_LIST.length - 1; i >= 0; i--) {
 }
 const WORD_BY_ID = new Map(WORD_LIST.map((w) => [w.id, w]));
 
+/* ---------- じゅくご(ようた よう) ----------
+   5級は じゅくごの「ちいさい ことば」(to / at / in / on / up …)が あなに なる。
+   ばらばらに まぜず、じゅくご だけの つりば(3か所)に まとめる。
+   key = カードで オレンジに する ことば、note = うらに 出す ちゅうい。
+   パス単の じゅくご(571〜600)は id = ばんごう の まま(おぼえた きろくが ずれない)。
+   パス単に ない ものは id 1001〜。 */
+const JUKUGO_GROUPS = [
+  { title: "🧩 じゅくごの うみ ① いく・する", items: [
+    { no: 577, key: "to" },
+    { no: 576, key: "home", note: "go home は to が いらない!" },
+    { no: 575, en: "go fishing", ja: "つりに いく", key: "fishing", note: "go ＋ 〜ing で「〜しに いく」(go swimming / go shopping)" },
+    { no: 572, key: "to" },
+    { no: 571, key: "from" },
+    { no: 574, key: "up" },
+    { id: 1001, en: "go to bed", ja: "ねる", emoji: "🛏️", ex: "I go to bed at nine.", exJa: "わたしは 9じに ねます。", key: "to" },
+    { no: 573, en: "do my homework", ja: "しゅくだいを する", key: "do", note: "しゅくだいは play じゃなくて do" },
+    { no: 586, key: "take" },
+    { no: 587, key: "take" },
+    { no: 583, key: "in" },
+    { no: 578, en: "like swimming", ja: "およぐのが すき", key: "swimming", note: "like ＋ 〜ing で「〜するのが すき」(like fishing)" },
+    { id: 1002, en: "play the piano", ja: "ピアノを ひく", emoji: "🎹", ex: "I play the piano.", exJa: "わたしは ピアノを ひきます。", key: "the", note: "がっきは the が いる。スポーツは いらない(play soccer)" },
+  ] },
+  { title: "🧩 じゅくごの うみ ② 見る・きく・かず", items: [
+    { no: 581, key: "at" },
+    { no: 579, key: "to" },
+    { no: 584, key: "to" },
+    { no: 588, key: "about" },
+    { no: 580, key: "in" },
+    { no: 582, key: "down" },
+    { no: 585, key: "up" },
+    { no: 599, key: "there" },
+    { no: 591, key: "of" },
+    { no: 589, key: "of" },
+    { no: 590, key: "of" },
+    { no: 600, key: "old" },
+    { id: 1003, en: "go shopping", ja: "かいものに いく", emoji: "🛒", ex: "I go shopping with my mother.", exJa: "わたしは おかあさんと かいものに いきます。", key: "shopping", note: "go ＋ 〜ing(go fishing と おなじ かたち)" },
+  ] },
+  { title: "🧩 じゅくごの うみ ③ いつ・どこ", items: [
+    { no: 596, key: "in" },
+    { id: 1004, en: "in the afternoon", ja: "ごごに", emoji: "🌤️", ex: "I play tennis in the afternoon.", exJa: "わたしは ごごに テニスを します。", key: "in", note: "あさ・ごご・ゆうがたは in" },
+    { id: 1005, en: "in the evening", ja: "ゆうがたに", emoji: "🌆", ex: "I watch TV in the evening.", exJa: "わたしは ゆうがた テレビを みます。", key: "in" },
+    { id: 1006, en: "at night", ja: "よるに", emoji: "🌙", ex: "I read books at night.", exJa: "わたしは よる ほんを よみます。", key: "at", note: "よる だけ at!" },
+    { id: 1007, en: "on Sunday", ja: "にちようびに", emoji: "📅", ex: "I go fishing on Sunday.", exJa: "わたしは にちようびに つりに いきます。", key: "on", note: "ようびは on" },
+    { id: 1008, en: "at seven", ja: "7じに", emoji: "⏰", ex: "I get up at seven.", exJa: "わたしは 7じに おきます。", key: "at", note: "じこくは at" },
+    { no: 592, key: "after" },
+    { id: 1009, en: "every day", ja: "まいにち", emoji: "🔁", ex: "I study English every day.", exJa: "わたしは まいにち えいごを べんきょうします。", key: "every", note: "every の まえには なにも つけない" },
+    { no: 598, key: "on" },
+    { no: 593, key: "at" },
+    { no: 594, key: "at" },
+    { no: 597, key: "on" },
+    { id: 1010, en: "in the park", ja: "こうえんで", emoji: "🏞️", ex: "We play soccer in the park.", exJa: "わたしたちは こうえんで サッカーを します。", key: "in" },
+    { no: 595, key: ["from", "to"] },
+  ] },
+];
+const JUKUGO = [];
+JUKUGO_GROUPS.forEach((g) => {
+  g.ids = [];
+  g.items.forEach((it) => {
+    const base = it.no ? ALL_WORDS.find((w) => w.no === it.no) : {};
+    const w = { ...base, ...it, jukugo: true };
+    if (!it.no) w.no = null;
+    w.id = it.no || it.id;
+    JUKUGO.push(w);
+    g.ids.push(w.id);
+  });
+});
+// じゅくごは ふつうの つりばに まぜない(じゅくごの つりばに まとめる)
+for (let i = WORD_LIST.length - 1; i >= 0; i--) {
+  if (WORD_LIST[i].no >= 571) { WORD_BY_ID.delete(WORD_LIST[i].id); WORD_LIST.splice(i, 1); }
+}
+
 /* =========================================================
    れんしゅう ゾーン(10こ)
    ========================================================= */
@@ -961,7 +1032,7 @@ const WORD_BY_ID = new Map(WORD_LIST.map((w) => [w.id, w]));
    ちがう ゾーンに、月(12ご)も 10ゾーン ぜんぶに ちらばる。
    くばりかたは いつも おなじなので、ゾーンの なかみは ひらく
    たびに かわらない(ならびじゅんは がめん がわで まぜる)。 */
-const ZONE_COUNT = 20;   // 300ご ÷ 20 = 15ご ずつ
+const ZONE_COUNT = 20;   // じゅくごを のぞいた 284ご ÷ 20 = 14〜15ご ずつ
 /* ゾーンは つりばの なまえで よぶ(なかみの くばりかたは おなじ) */
 const SPOTS = ["🏖️ すなはま", "⚓ みなと", "🪨 いそ", "🌉 はしの した", "🧱 テトラ",
                "🚤 おき", "🏝️ しま", "🪸 さんごしょう", "🐋 ふかば", "🌌 しんかい",
@@ -974,6 +1045,9 @@ for (let z = 0; z < ZONE_COUNT; z++) {
 [...WORD_LIST].sort((x, y) => x.no - y.no).forEach((w, i) => {
   RANGES[i % ZONE_COUNT].ids.push(w.id);
 });
+// じゅくごの つりば を うしろに たす(ようた だけ)
+JUKUGO_GROUPS.forEach((g) => RANGES.push({ id: RANGES.length + 1, title: g.title, ids: g.ids.slice() }));
+JUKUGO.forEach((w) => { WORD_LIST.push(w); WORD_BY_ID.set(w.id, w); });
 function wordsInRange(rangeId) {
   return RANGES[rangeId - 1].ids.map((id) => WORD_BY_ID.get(id));
 }

@@ -619,7 +619,7 @@ function renderWordlist(rangeId, reshuffle = false) {
     el.innerHTML = `
       <div class="word-ic">${w.emoji}</div>
       <div class="word-body">
-        <div class="word-en">No.${w.no} ${w.en}</div>
+        <div class="word-en">${w.no ? `No.${w.no} ` : "じゅくご "}${keyHtml(w)}</div>
         <div class="word-ja">${w.ja}</div>
       </div>
       ${statusHTML}
@@ -723,15 +723,16 @@ function renderCard() {
   speakGen++;          // まえの よみあげの あとしまつが とどいても むしする
   setLearnLock(false);
 
-  document.getElementById("cardNo").textContent = `No.${w.no}`;
+  document.getElementById("cardNo").textContent = w.no ? `No.${w.no}${w.jukugo ? " じゅくご" : ""}` : "じゅくご";
 
   // まえめん: どの 語も 英単語だけ(あなうめ は やめた)
-  document.getElementById("cardEn").textContent = w.en;
+  // じゅくごは しけんで あなに なる ちいさい ことばを オレンジに
+  document.getElementById("cardEn").innerHTML = keyHtml(w);
   document.getElementById("cardSlotQ").textContent = "?";
 
   document.getElementById("cardEnBack").textContent = w.en;
   document.getElementById("cardEmoji").textContent = w.emoji;
-  document.getElementById("cardJa").textContent = w.ja;
+  document.getElementById("cardJa").innerHTML = escapeHtml(w.ja) + (w.note ? `<div class="card-note">💡 ${escapeHtml(w.note)}</div>` : "");
 
   // うらめん の れいぶん。その 語の ところを みどりで きわだたせる
   document.getElementById("cardEx").innerHTML =
@@ -754,6 +755,15 @@ function renderCard() {
 
   // じどうで よみあげない。えいごを 見て 子どもが じぶんで よむのが
   //「リーディング」の れんしゅうなので、こえは 🔊ボタンを おした ときだけ 出す。
+}
+
+/* じゅくごの「ちいさい ことば」(key)を オレンジに する */
+function keyHtml(w) {
+  const safe = escapeHtml(w.en);
+  if (!w.key) return safe;
+  const keys = Array.isArray(w.key) ? w.key : [w.key];
+  const re = new RegExp(`\\b(${keys.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`, "g");
+  return safe.replace(re, '<span class="jk-key">$1</span>');
 }
 
 /* れいぶんの なかの その 語を みどりに する(大文字・小文字は とわない) */
