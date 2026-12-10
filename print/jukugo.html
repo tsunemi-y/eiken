@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5級の じゅくご まとめ</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 9mm 10mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Zen Maru Gothic", "IPAGothic", sans-serif; color: #12263a; font-size: 10.5pt; background: #fff; }
+  .en { font-family: "Inter", sans-serif; font-weight: 700; }
+  .page { height: 278mm; display: flex; flex-direction: column; gap: 2.6mm; }
+  .page + .page { break-before: page; }
+  h1 { font-size: 17pt; margin: 0; text-align: center; }
+  .sub { text-align: center; font-size: 10pt; color: #4a6075; margin: -1mm 0 0; line-height: 1.5; }
+  .sub b { color: #e8590c; }
+  /* ちいさい ことば(テストで あなに なる ところ) */
+  .k { color: #e8590c; background: #fff4e6; border-radius: 1.2mm; padding: 0 .6mm; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; }
+  .box { border: .45mm solid var(--bd, #cfdae5); border-radius: 3.5mm; padding: 1.6mm 2.6mm 1.8mm; background: var(--bg, #fff); }
+  .box h2 { margin: 0 0 .8mm; font-size: 11pt; display: flex; align-items: center; gap: 1.5mm; }
+  .box h2 small { font-size: 8.5pt; font-weight: 500; color: #4a6075; margin-left: auto; }
+  .row { display: grid; grid-template-columns: 33mm 1fr; align-items: baseline; gap: 1.2mm; padding: .35mm 0; border-bottom: .25mm dashed #d5dee7; }
+  .row:last-child { border-bottom: none; }
+  .row .ph { font-family: "Inter", sans-serif; font-weight: 800; font-size: 10.5pt; white-space: nowrap; }
+  .row .ja { font-size: 9pt; font-weight: 700; }
+  .row .ex { display: block; font-family: "Inter", sans-serif; font-weight: 600; font-size: 8.6pt; color: #34495e; line-height: 1.35; }
+  .row .ex .j { font-family: "Zen Maru Gothic", sans-serif; font-weight: 500; font-size: 8pt; color: #6b7f93; }
+  .g1 { --bd: #74c0fc; --bg: #f3faff; }
+  .g2 { --bd: #ffa94d; --bg: #fffaf3; }
+  .g3 { --bd: #8ce99a; --bg: #f4fcf5; }
+  .g4 { --bd: #b197fc; --bg: #f8f5ff; }
+  .g5 { --bd: #ffa8a8; --bg: #fff6f6; }
+  .g6 { --bd: #63e6be; --bg: #f2fcf8; }
+
+  .tip { border-radius: 3.5mm; background: #fff9db; padding: 2mm 3.5mm; font-size: 10pt; line-height: 1.6; }
+  .tip b { color: #e8590c; }
+
+  /* 2まいめ */
+  .bank { display: flex; justify-content: center; gap: 2mm; flex-wrap: wrap; }
+  .bank span { font-family: "Inter", sans-serif; font-weight: 800; font-size: 12pt; color: #e8590c; border: .45mm solid #ffc078; background: #fff4e6; border-radius: 2mm; padding: .3mm 2.6mm; }
+  .qs { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 1.8mm 3mm; }
+  .q { border: .4mm solid #b6c6d6; border-radius: 3mm; padding: 1mm 2.6mm; display: flex; align-items: center; gap: 2mm; }
+  .q .no { font-family: "Inter", sans-serif; font-weight: 800; font-size: 9.5pt; color: #8aa0b4; width: 5.5mm; flex: none; }
+  .q .ic { font-size: 15pt; width: 8mm; flex: none; text-align: center; }
+  .q .t { font-family: "Inter", sans-serif; font-weight: 700; font-size: 12pt; line-height: 1.45; }
+  .q .t .bl { display: inline-block; min-width: 13mm; border-bottom: .5mm solid #12263a; margin: 0 .8mm; }
+  .q .t small { display: block; font-family: "Zen Maru Gothic", sans-serif; font-weight: 500; font-size: 8pt; color: #4a6075; }
+  .part { font-size: 12pt; font-weight: 700; margin: 0; }
+  .ch { display: inline-flex; gap: .8mm; vertical-align: 1px; }
+  .ch span { border: .4mm solid #8aa0b4; border-radius: 1.6mm; padding: 0 1.5mm; font-size: 11pt; }
+
+  /* 3まいめ:かいわ */
+  .talk .row { grid-template-columns: 1fr; gap: 0; padding: .5mm 0; }
+  .talk .row .ph { font-size: 11.5pt; }
+  .talk .row .ja { font-size: 9.5pt; }
+  .talk .row .ex { font-size: 9.5pt; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 3mm; }
+  .parent { font-size: 9.5pt; line-height: 1.6; color: #34495e; border-top: .3mm solid #d5dee7; padding-top: 1.8mm; }
+  .parent b { color: #12263a; }
+  .key { transform: rotate(180deg); border-bottom: .3mm dashed #b6c6d6; padding-bottom: 1.6mm; font-size: 9pt; color: #4a6075; text-align: center; line-height: 1.7; }
+  .key .en { font-size: 10pt; color: #12263a; margin-right: 2mm; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1まいめ:まとめ ============ -->
+<section class="page">
+  <h1>🎣 5級の じゅくご まとめ</h1>
+  <p class="sub">じゅくご = 2〜3この ことばで 1つの いみ。<b>オレンジの ちいさい ことば</b>が しけんで あなに なる ところ!<br>ばらばらに おぼえず、<b>かたまりの まま こえに 出して</b> おぼえよう。</p>
+
+  <div class="grid2">
+    <div class="box g1">
+      <h2>🚶 いく・くる・おきる <small>うごき+ちいさい ことば</small></h2>
+      <div class="row"><span class="ph">go <span class="k">to</span> ~</span><span><span class="ja">〜へ いく</span><span class="ex">I go <span class="k">to</span> school. <span class="j">がっこうへ いく</span></span></span></div>
+      <div class="row"><span class="ph">go home</span><span><span class="ja">いえに かえる</span><span class="ex">I go home at five. <span class="j">to は いらない!</span></span></span></div>
+      <div class="row"><span class="ph">go <span class="k">fishing</span></span><span><span class="ja">つりに いく</span><span class="ex">go swimming / go shopping <span class="j">(〜しに いく)</span></span></span></div>
+      <div class="row"><span class="ph">come <span class="k">to</span> ~</span><span><span class="ja">〜に くる</span><span class="ex">Come <span class="k">to</span> my house. <span class="j">うちに きて</span></span></span></div>
+      <div class="row"><span class="ph">come <span class="k">from</span> ~</span><span><span class="ja">〜の しゅっしん</span><span class="ex">I come <span class="k">from</span> Japan. <span class="j">にほん しゅっしん</span></span></span></div>
+      <div class="row"><span class="ph">get <span class="k">up</span></span><span><span class="ja">おきる</span><span class="ex">I get <span class="k">up</span> at seven. <span class="j">7じに おきる</span></span></span></div>
+      <div class="row"><span class="ph">go <span class="k">to</span> bed</span><span><span class="ja">ねる</span><span class="ex">I go <span class="k">to</span> bed at nine. <span class="j">9じに ねる</span></span></span></div>
+    </div>
+
+    <div class="box g2">
+      <h2>👀 見る・きく・はなす <small>あいての まえに ちいさい ことば</small></h2>
+      <div class="row"><span class="ph">look <span class="k">at</span> ~</span><span><span class="ja">〜を 見る</span><span class="ex">Look <span class="k">at</span> this fish! <span class="j">この さかな 見て!</span></span></span></div>
+      <div class="row"><span class="ph">listen <span class="k">to</span> ~</span><span><span class="ja">〜を きく</span><span class="ex">I listen <span class="k">to</span> music. <span class="j">おんがくを きく</span></span></span></div>
+      <div class="row"><span class="ph">speak <span class="k">to</span> ~</span><span><span class="ja">〜と はなす</span><span class="ex">I speak <span class="k">to</span> my teacher.</span></span></div>
+      <div class="row"><span class="ph">talk <span class="k">about</span> ~</span><span><span class="ja">〜に ついて はなす</span><span class="ex">We talk <span class="k">about</span> fish. <span class="j">さかなの はなし</span></span></span></div>
+      <div class="row"><span class="ph">live <span class="k">in</span> ~</span><span><span class="ja">〜に すんでいる</span><span class="ex">I live <span class="k">in</span> Osaka.</span></span></div>
+      <div class="row"><span class="ph">sit <span class="k">down</span></span><span><span class="ja">すわる</span><span class="ex">Please sit <span class="k">down</span>.</span></span></div>
+      <div class="row"><span class="ph">stand <span class="k">up</span></span><span><span class="ja">たつ</span><span class="ex">Please stand <span class="k">up</span>.</span></span></div>
+    </div>
+
+    <div class="box g3">
+      <h2>⏰ いつ? <small>とき の かたまり</small></h2>
+      <div class="row"><span class="ph"><span class="k">in</span> the morning</span><span><span class="ja">あさ(に)</span><span class="ex">afternoon ごご / evening ゆうがた も <span class="k">in</span></span></span></div>
+      <div class="row"><span class="ph"><span class="k">at</span> night</span><span><span class="ja">よる(に)</span><span class="ex">よる だけ <span class="k">at</span>!</span></span></div>
+      <div class="row"><span class="ph"><span class="k">on</span> Sunday</span><span><span class="ja">にちようびに</span><span class="ex">ようびは <span class="k">on</span> / on weekends</span></span></div>
+      <div class="row"><span class="ph"><span class="k">at</span> seven</span><span><span class="ja">7じに</span><span class="ex">じこくは <span class="k">at</span> / seven o'clock</span></span></div>
+      <div class="row"><span class="ph"><span class="k">after</span> school</span><span><span class="ja">ほうかご</span><span class="ex">I go fishing <span class="k">after</span> school.</span></span></div>
+      <div class="row"><span class="ph">every day</span><span><span class="ja">まいにち</span><span class="ex">every の まえに なにも つけない</span></span></div>
+    </div>
+
+    <div class="box g4">
+      <h2>📍 どこ? <small>ばしょ の かたまり</small></h2>
+      <div class="row"><span class="ph"><span class="k">at</span> home</span><span><span class="ja">いえで</span><span class="ex">I study <span class="k">at</span> home.</span></span></div>
+      <div class="row"><span class="ph"><span class="k">at</span> school</span><span><span class="ja">がっこうで</span><span class="ex">I play soccer <span class="k">at</span> school.</span></span></div>
+      <div class="row"><span class="ph"><span class="k">in</span> the park</span><span><span class="ja">こうえんで</span><span class="ex">へやの なか・まちは <span class="k">in</span></span></span></div>
+      <div class="row"><span class="ph"><span class="k">on</span> TV</span><span><span class="ja">テレビで</span><span class="ex">I watch soccer <span class="k">on</span> TV.</span></span></div>
+      <div class="row"><span class="ph">over <span class="k">there</span></span><span><span class="ja">あそこに</span><span class="ex">Look over <span class="k">there</span>!</span></span></div>
+      <div class="row"><span class="ph"><span class="k">from</span> A <span class="k">to</span> B</span><span><span class="ja">AからBまで</span><span class="ex">from home to the sea</span></span></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="box g5">
+      <h2>🥤 かず・りょう</h2>
+      <div class="row"><span class="ph">a lot <span class="k">of</span> ~</span><span><span class="ja">たくさんの</span><span class="ex">I have a lot <span class="k">of</span> fish!</span></span></div>
+      <div class="row"><span class="ph">a cup <span class="k">of</span> ~</span><span><span class="ja">カップ 1ぱいの</span><span class="ex">a cup <span class="k">of</span> tea</span></span></div>
+      <div class="row"><span class="ph">a glass <span class="k">of</span> ~</span><span><span class="ja">コップ 1ぱいの</span><span class="ex">a glass <span class="k">of</span> water</span></span></div>
+      <div class="row"><span class="ph">~ years <span class="k">old</span></span><span><span class="ja">〜さい</span><span class="ex">I'm eight years <span class="k">old</span>.</span></span></div>
+    </div>
+    <div class="box g6">
+      <h2>📷 する・とる</h2>
+      <div class="row"><span class="ph"><span class="k">take</span> a picture</span><span><span class="ja">しゃしんを とる</span><span class="ex">take a shower シャワーを あびる</span></span></div>
+      <div class="row"><span class="ph"><span class="k">do</span> my homework</span><span><span class="ja">しゅくだいを する</span><span class="ex">しゅくだい は do!(play じゃない)</span></span></div>
+      <div class="row"><span class="ph">like <span class="k">swimming</span></span><span><span class="ja">およぐのが すき</span><span class="ex">like fishing つりが すき</span></span></div>
+      <div class="row"><span class="ph">play <span class="k">the</span> piano</span><span><span class="ja">ピアノを ひく</span><span class="ex">がっきは the(play soccer は なし)</span></span></div>
+    </div>
+  </div>
+
+  <div class="tip">💡 <b>いちばん でる 3つ</b>:<span class="en">look <span class="k">at</span></span>(見る)・<span class="en">listen <span class="k">to</span></span>(きく)・<span class="en">get <span class="k">up</span></span>(おきる)。 とき は「<b>じこく at / ようび on / あさ・ひるから in</b>」と となえよう。</div>
+</section>
+
+<!-- ============ 2まいめ:ちいさい ことば クイズ ============ -->
+<section class="page">
+  <h1>🎯 ちいさい ことばを つりあげよう!</h1>
+  <p class="sub">しけんと おなじ かたち。<b>___ に 入る ことば</b>を 下から えらんで かこう(いってみる だけ でも OK)。</p>
+  <div class="bank"><span>to</span><span>at</span><span>in</span><span>on</span><span>from</span><span>up</span><span>down</span><span>of</span><span>about</span><span>after</span></div>
+  <div class="qs">
+    <div class="q"><span class="no">1</span><span class="ic">🏫</span><span class="t">I go<span class="bl"></span>school.<small>がっこうへ いく</small></span></div>
+    <div class="q"><span class="no">2</span><span class="ic">🐟</span><span class="t">Look<span class="bl"></span>this big fish!<small>この おおきい さかなを 見て</small></span></div>
+    <div class="q"><span class="no">3</span><span class="ic">🎧</span><span class="t">I listen<span class="bl"></span>music.<small>おんがくを きく</small></span></div>
+    <div class="q"><span class="no">4</span><span class="ic">⏰</span><span class="t">I get<span class="bl"></span>at six.<small>6じに おきる</small></span></div>
+    <div class="q"><span class="no">5</span><span class="ic">🌅</span><span class="t">I go fishing<span class="bl"></span>the morning.<small>あさ つりに いく</small></span></div>
+    <div class="q"><span class="no">6</span><span class="ic">📅</span><span class="t">We play soccer<span class="bl"></span>Sunday.<small>にちようびに</small></span></div>
+    <div class="q"><span class="no">7</span><span class="ic">🇯🇵</span><span class="t">I come<span class="bl"></span>Japan.<small>にほん しゅっしん</small></span></div>
+    <div class="q"><span class="no">8</span><span class="ic">🪑</span><span class="t">Please sit<span class="bl"></span>.<small>すわって ください</small></span></div>
+    <div class="q"><span class="no">9</span><span class="ic">🏠</span><span class="t">I live<span class="bl"></span>Osaka.<small>おおさかに すんでいる</small></span></div>
+    <div class="q"><span class="no">10</span><span class="ic">🎣</span><span class="t">I have a lot<span class="bl"></span>fish.<small>さかなを たくさん もっている</small></span></div>
+    <div class="q"><span class="no">11</span><span class="ic">🎒</span><span class="t">I go fishing<span class="bl"></span>school.<small>ほうかごに</small></span></div>
+    <div class="q"><span class="no">12</span><span class="ic">🌙</span><span class="t">I watch TV<span class="bl"></span>night.<small>よるに</small></span></div>
+    <div class="q"><span class="no">13</span><span class="ic">💬</span><span class="t">We talk<span class="bl"></span>sea animals.<small>うみの いきものに ついて</small></span></div>
+    <div class="q"><span class="no">14</span><span class="ic">📺</span><span class="t">I watch baseball<span class="bl"></span>TV.<small>テレビで</small></span></div>
+    <div class="q"><span class="no">15</span><span class="ic">🧍</span><span class="t">Please stand<span class="bl"></span>.<small>たって ください</small></span></div>
+    <div class="q"><span class="no">16</span><span class="ic">🏠</span><span class="t">I study<span class="bl"></span>home.<small>いえで</small></span></div>
+  </div>
+  <p class="part">② どっちが ただしい? ○を つけよう</p>
+  <div class="qs" style="flex:0 0 auto; grid-auto-rows: 13mm">
+    <div class="q"><span class="no">17</span><span class="t">I go <span class="ch"><span>home</span><span>to home</span></span> at five.</span></div>
+    <div class="q"><span class="no">18</span><span class="t">I <span class="ch"><span>do</span><span>play</span></span> my homework.</span></div>
+    <div class="q"><span class="no">19</span><span class="t">I go <span class="ch"><span>fishing</span><span>fish</span></span> on Saturday.</span></div>
+    <div class="q"><span class="no">20</span><span class="t">I'm eight years <span class="ch"><span>old</span><span>age</span></span>.</span></div>
+  </div>
+</section>
+
+<!-- ============ 3まいめ:かいわの きまりもんく ============ -->
+<section class="page">
+  <h1>💬 かいわの きまりもんく(大問2で よく でる)</h1>
+  <p class="sub">これも まるごと おぼえる かたまり。<b>きかれたら こう こたえる</b> を セットで!</p>
+  <div class="grid2" style="flex:1">
+  <div class="box g1 talk">
+    <h2>👋 あいさつ</h2>
+    <div class="row"><span class="ph">Nice to meet you.</span><span><span class="ja">はじめまして</span><span class="ex">→ Nice to meet you, too. <span class="j">こちらこそ</span></span></span></div>
+    <div class="row"><span class="ph">How are you?</span><span><span class="ja">げんき?</span><span class="ex">→ I'm fine, thank you. <span class="j">げんきだよ</span></span></span></div>
+    <div class="row"><span class="ph">See you.</span><span><span class="ja">またね</span><span class="ex">See you tomorrow. <span class="j">また あした</span></span></span></div>
+    <div class="row"><span class="ph">Good morning.</span><span><span class="ja">おはよう</span><span class="ex">Good afternoon. こんにちは(ごご)</span></span></div>
+    <div class="row"><span class="ph">Good night.</span><span><span class="ja">おやすみ</span><span class="ex">Goodbye. さようなら</span></span></div>
+    <div class="row"><span class="ph">Hello, I'm Ken.</span><span><span class="ja">こんにちは、ケンです</span><span class="ex">→ Hi, Ken. I'm Emi.</span></span></div>
+  </div>
+  <div class="box g2 talk">
+    <h2>🙏 おれい・あやまる・わたす</h2>
+    <div class="row"><span class="ph">Thank you.</span><span><span class="ja">ありがとう</span><span class="ex">→ You're welcome. <span class="j">どういたしまして</span></span></span></div>
+    <div class="row"><span class="ph">I'm sorry.</span><span><span class="ja">ごめんなさい</span><span class="ex">→ That's OK. <span class="j">いいよ</span></span></span></div>
+    <div class="row"><span class="ph">Here you are.</span><span><span class="ja">はい、どうぞ(わたす とき)</span><span class="ex">→ Thank you.</span></span></div>
+    <div class="row"><span class="ph">Excuse me.</span><span><span class="ja">すみません(よびとめる)</span><span class="ex">→ Yes? <span class="j">はい?</span></span></span></div>
+    <div class="row"><span class="ph">Thank you very much.</span><span><span class="ja">ほんとうに ありがとう</span><span class="ex">very much で「とても」</span></span></div>
+    <div class="row"><span class="ph">No, thank you.</span><span><span class="ja">いいえ、けっこうです</span><span class="ex">Do you want some cake? → No, thank you.</span></span></div>
+  </div>
+  <div class="box g3 talk">
+    <h2>🎣 さそう・こたえる</h2>
+    <div class="row"><span class="ph">Let's go fishing.</span><span><span class="ja">つりに いこう</span><span class="ex">→ OK! / Good idea! <span class="j">いいね!</span></span></span></div>
+    <div class="row"><span class="ph">How about you?</span><span><span class="ja">あなたは どう?</span><span class="ex">I like fish. How about you? → Me, too. <span class="j">ぼくも</span></span></span></div>
+    <div class="row"><span class="ph">Me, too.</span><span><span class="ja">わたしも</span><span class="ex">I like soccer. → Me, too.</span></span></div>
+    <div class="row"><span class="ph">That's right.</span><span><span class="ja">そのとおり</span><span class="ex">Yes, it is. / No, it isn't. も よく でる</span></span></div>
+    <div class="row"><span class="ph">Let's play soccer.</span><span><span class="ja">サッカーしよう</span><span class="ex">→ Yes, let's. <span class="j">うん、しよう</span></span></span></div>
+    <div class="row"><span class="ph">All right.</span><span><span class="ja">いいよ・わかった</span><span class="ex">Sure. も おなじ いみ</span></span></div>
+  </div>
+  <div class="box g4 talk">
+    <h2>❓ よく きかれる しつもん</h2>
+    <div class="row"><span class="ph">What time is it?</span><span><span class="ja">なんじ?</span><span class="ex">→ It's seven. <span class="j">7じ</span></span></span></div>
+    <div class="row"><span class="ph">How old are you?</span><span><span class="ja">なんさい?</span><span class="ex">→ I'm eight years old.</span></span></div>
+    <div class="row"><span class="ph">How many fish?</span><span><span class="ja">なんびき?</span><span class="ex">→ Three. <span class="j">3びき</span></span></span></div>
+    <div class="row"><span class="ph">Can you swim?</span><span><span class="ja">およげる?</span><span class="ex">→ Yes, I can. / No, I can't.</span></span></div>
+    <div class="row"><span class="ph">Do you like fish?</span><span><span class="ja">さかな すき?</span><span class="ex">→ Yes, I do. / No, I don't.</span></span></div>
+    <div class="row"><span class="ph">What's this?</span><span><span class="ja">これ なに?</span><span class="ex">→ It's a crab. <span class="j">カニだよ</span></span></span></div>
+  </div>
+
+  </div>
+  <div class="parent">👪 <b>おうちの ひとへ</b>:じゅくごは「ことばを ばらばらに おぼえる」と ぜったいに はいりません。<b>1まいめの れいぶんを まるごと 3かい こえに 出す</b> → 2まいめで あなうめ、の じゅんが いちばん はやいです。まちがえたら こたえを いう まえに「<b>look の あとは?</b>」と はじめの ことばだけ ヒントに してください。1日 1グループ(6〜7こ)ずつで じゅうぶんです。アプリの カードにも 熟語が はいっています。</div>
+  <div class="key">2まいめの こたえ: 1 <span class="en">to</span> 2 <span class="en">at</span> 3 <span class="en">to</span> 4 <span class="en">up</span> 5 <span class="en">in</span> 6 <span class="en">on</span> 7 <span class="en">from</span> 8 <span class="en">down</span> 9 <span class="en">in</span> 10 <span class="en">of</span><br>11 <span class="en">after</span> 12 <span class="en">at</span> 13 <span class="en">about</span> 14 <span class="en">on</span> 15 <span class="en">up</span> 16 <span class="en">at</span> 17 <span class="en">home</span> 18 <span class="en">do</span> 19 <span class="en">fishing</span> 20 <span class="en">old</span></div>
+</section>
+</body>
+</html>
